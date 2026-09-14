@@ -27,6 +27,47 @@ vectors:
     .word 0                    /* Reserved */
     .word Default_Handler      /* PendSV */
     .word Default_Handler      /* SysTick */
+         .word Default_Handler   /* IRQ0  - WWDG */
+    .word Default_Handler   /* IRQ1  - PVD */
+    .word Default_Handler   /* IRQ2  - TAMP_STAMP */
+    .word Default_Handler   /* IRQ3  - RTC_WKUP */
+    .word Default_Handler   /* IRQ4  - FLASH */
+    .word Default_Handler   /* IRQ5  - RCC */
+    .word Default_Handler   /* IRQ6  - EXTI0 */
+    .word Default_Handler   /* IRQ7  - EXTI1 */
+    .word Default_Handler   /* IRQ8  - EXTI2 */
+    .word Default_Handler   /* IRQ9  - EXTI3 */
+    .word Default_Handler   /* IRQ10 - EXTI4 */
+    .word Default_Handler   /* IRQ11 - DMA1_Stream0 */
+    .word Default_Handler   /* IRQ12 - DMA1_Stream1 */
+    .word Default_Handler   /* IRQ13 - DMA1_Stream2 */
+    .word Default_Handler   /* IRQ14 - DMA1_Stream3 */
+    .word Default_Handler   /* IRQ15 - DMA1_Stream4 */
+    .word Default_Handler   /* IRQ16 - DMA1_Stream5 */
+    .word Default_Handler   /* IRQ17 - DMA1_Stream6 */
+    .word Default_Handler   /* IRQ18 - ADC */
+    .word Default_Handler   /* IRQ19 - CAN1_TX */
+    .word Default_Handler   /* IRQ20 - CAN1_RX0 */
+    .word Default_Handler   /* IRQ21 - CAN1_RX1 */
+    .word Default_Handler   /* IRQ22 - CAN1_SCE */
+    .word Default_Handler   /* IRQ23 - EXTI9_5 */
+    .word Default_Handler   /* IRQ24 - TIM1_BRK_TIM9 */
+    .word Default_Handler   /* IRQ25 - TIM1_UP_TIM10 */
+    .word Default_Handler   /* IRQ26 - TIM1_TRG_COM_TIM11 */
+    .word Default_Handler   /* IRQ27 - TIM1_CC */
+    .word Default_Handler   /* IRQ28 - TIM2 */
+    .word Default_Handler   /* IRQ29 - TIM3 */
+    .word Default_Handler   /* IRQ30 - TIM4 */
+    .word Default_Handler   /* IRQ31 - I2C1_EV */
+    .word Default_Handler   /* IRQ32 - I2C1_ER */
+    .word Default_Handler   /* IRQ33 - I2C2_EV */
+    .word Default_Handler   /* IRQ34 - I2C2_ER */
+    .word Default_Handler   /* IRQ35 - SPI1 */
+    .word Default_Handler   /* IRQ36 - SPI2 */
+    .word Default_Handler   /* IRQ37 - USART1 */
+    .word Default_Handler   /* IRQ38 - USART2 */
+    .word Default_Handler   /* IRQ39 - USART3 */
+    .word EXTI15_10_IRQHandler   /* IRQ40 - EXTI15_10 - OUR HANDLER */
     /* Add peripheral IRQ handlers later as you need them (EXTI, TIM, UART, etc.) */
 
 .section .text
