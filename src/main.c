@@ -1,71 +1,28 @@
 #include "clock.h"
 #include "pwm.h"
 #include "exti.h"
-
-void delay(volatile uint32_t count) {
-    while (count--);
-}
+#include "systick.h"
 
 int main(void) {
     clock_init_180mhz();
+    systick_init();
     pwm_init();
     exti_button_init();
 
     while (1) {
         if (button_flag) {
-            pwm_set_duty(999);   // button pressed: hold LED at full brightness
+            pwm_set_duty(999);
         } else {
-            for (uint16_t i = 0; i <= 999; i += 1) {
+            for (uint16_t i = 0; i <= 999; i++) {
                 if (button_flag) break;
                 pwm_set_duty(i);
-                delay(2000);
+                delay_ms(2);           // 1000 steps x 2 ms = 2 s fade up
             }
             for (int16_t i = 999; i > 0; i -= 5) {
                 if (button_flag) break;
                 pwm_set_duty((uint16_t)i);
-                delay(8000);
+                delay_ms(10);          // 200 steps x 10 ms = 2 s fade down
             }
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//#include "clock.h"
-//#include "pwm.h"
-
-//void delay(volatile uint32_t count) {
-//    while (count--);
-//}
-
-//int main(void) {
-  //  clock_init_180mhz();
-   // pwm_init();
-
-    //while (1) {
-      //  for (uint16_t i = 0; i <= 999; i += 1) {
-        //    pwm_set_duty(i);
-          //  delay(13000);
-//        }
-  //      for (int16_t i = 999; i > 0; i -= 5) {
-    //        pwm_set_duty((uint16_t)i);
-      //      delay(8000);
-      //  }
-//    }
-//}

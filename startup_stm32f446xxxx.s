@@ -26,7 +26,7 @@ vectors:
     .word Default_Handler      /* Debug Monitor */
     .word 0                    /* Reserved */
     .word Default_Handler      /* PendSV */
-    .word Default_Handler      /* SysTick */
+    .word SysTick_Handler      /* SysTick */
          .word Default_Handler   /* IRQ0  - WWDG */
     .word Default_Handler   /* IRQ1  - PVD */
     .word Default_Handler   /* IRQ2  - TAMP_STAMP */
