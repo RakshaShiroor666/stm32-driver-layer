@@ -65,7 +65,7 @@ vectors:
     .word Default_Handler   /* IRQ35 - SPI1 */
     .word Default_Handler   /* IRQ36 - SPI2 */
     .word Default_Handler   /* IRQ37 - USART1 */
-    .word Default_Handler   /* IRQ38 - USART2 */
+    .word USART2_IRQHandler    /* IRQ38 - USART2 */   /* IRQ38 - USART2 */
     .word Default_Handler   /* IRQ39 - USART3 */
     .word EXTI15_10_IRQHandler   /* IRQ40 - EXTI15_10 - OUR HANDLER */
     /* Add peripheral IRQ handlers later as you need them (EXTI, TIM, UART, etc.) */
