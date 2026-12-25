@@ -9,7 +9,7 @@ LDFLAGS = $(MCU) -TSTM32F446RETX_FLASH.ld -nostdlib
 
 SRCS = startup_stm32f446xxxx.s src/system_stm32f4xx.c src/main.c \
        src/drivers/gpio.c src/drivers/clock.c src/drivers/pwm.c \
-       src/drivers/exti.c src/drivers/systick.c
+       src/drivers/exti.c src/drivers/systick.c src/drivers/uart.c
 
 all: $(TARGET).elf
 
