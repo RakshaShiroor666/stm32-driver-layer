@@ -44,7 +44,7 @@ vectors:
     .word Default_Handler   /* IRQ14 - DMA1_Stream3 */
     .word Default_Handler   /* IRQ15 - DMA1_Stream4 */
     .word Default_Handler   /* IRQ16 - DMA1_Stream5 */
-    .word Default_Handler   /* IRQ17 - DMA1_Stream6 */
+    .word DMA1_Stream6_IRQHandler   /* IRQ17 - DMA1_Stream6 */
     .word Default_Handler   /* IRQ18 - ADC */
     .word Default_Handler   /* IRQ19 - CAN1_TX */
     .word Default_Handler   /* IRQ20 - CAN1_RX0 */
