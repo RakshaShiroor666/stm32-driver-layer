@@ -9,7 +9,7 @@ LDFLAGS = $(MCU) -TSTM32F446RETX_FLASH.ld -nostdlib
 
 SRCS = startup_stm32f446xxxx.s src/system_stm32f4xx.c src/main.c \
        src/drivers/gpio.c src/drivers/clock.c src/drivers/pwm.c \
-       src/drivers/exti.c src/drivers/systick.c src/drivers/uart.c
+       src/drivers/exti.c src/drivers/systick.c src/drivers/uart.c src/drivers/i2c.c
 
 all: $(TARGET).elf
 
@@ -19,3 +19,6 @@ $(TARGET).elf: $(SRCS)
 
 clean:
 	del $(TARGET).elf $(TARGET).bin
+
+flash: $(TARGET).elf
+	openocd -f interface/stlink.cfg -f target/stm32f4x.cfg -c "program $(TARGET).elf verify reset exit"	
